@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ממילים למשוואות - דף עבודה באלגברה</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --light-bg: #ecf0f1;
+            --white: #ffffff;
+            --success: #27ae60;
+            --warning: #f1c40f;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #bdc3c7;
+            color: var(--primary-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .a4-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        header {
+            border-bottom: 3px solid var(--accent-color);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light-bg);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .hash-display {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: var(--white);
+            border: 1px solid #e0e6ed;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .question-title {
+            color: var(--accent-color);
+            border-bottom: 2px dashed #ecf0f1;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .story-text {
+            font-size: 1.1em;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-right: 4px solid var(--accent-color);
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .sub-questions {
+            margin-right: 20px;
+        }
+
+        .sub-question {
+            margin-bottom: 25px;
+        }
+
+        .sub-question label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 60px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            direction: ltr; 
+            text-align: right;
+        }
+        
+        textarea::placeholder {
+            text-align: right;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .quick-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            background-color: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 4px;
+            border-right: 3px solid #bdc3c7;
+        }
+
+        .short-ans {
+            width: 150px;
+            text-align: left;
+            direction: ltr;
+            padding: 6px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .short-ans.correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724 !important;
+        }
+
+        .short-ans.incorrect {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24 !important;
+        }
+
+        .short-ans.empty-warn {
+            background-color: #ffeaa7 !important;
+            border-color: #fdcb6e !important;
+        }
+
+        .btn-check {
+            background-color: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #34495e;
+        }
+
+        .btn-check:active {
+            transform: scale(0.95);
+        }
+
+        .btn-ai {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .btn-ai:hover {
+            background-color: #2980b9;
+        }
+
+        .ai-alert {
+            display: none;
+            background-color: var(--warning);
+            color: #333;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #f39c12;
+            animation: fadeIn 0.5s;
+        }
+
+        kbd {
+            background-color: #333;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .mascot {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.5em;
+            cursor: help;
+        }
+
+        .mascot:hover::after {
+            content: attr(data-msg);
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .teacher-section {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .teacher-answers {
+            display: none;
+            background-color: #e8f8f5;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+        }
+
+        .summary-stats {
+            background-color: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* סגנונות לחלון קופץ לסיסמה */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            min-width: 300px;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content input {
+            width: 80%;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- חלון קופץ לסיסמת מורה -->
+<div id="teacherModal" class="modal-overlay" style="display:none;">
+    <div class="modal-content">
+        <h3 style="margin-top: 0; color: var(--primary-color);">גישת מורה 🔒</h3>
+        <p>נא להזין סיסמת גישה:</p>
+        <input type="password" id="teacherPasswordInput" placeholder="סיסמה..." onkeypress="if(event.key === 'Enter') verifyPassword()">
+        <div id="passwordError" style="color: #e74c3c; display: none; font-size: 14px; font-weight: bold; margin-bottom: 15px;">סיסמה שגויה, נסה שוב.</div>
+        <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+            <button class="btn-check" style="background-color: var(--success);" onclick="verifyPassword()">אישור</button>
+            <button class="btn-check" style="background-color: #e74c3c;" onclick="closeModal()">ביטול</button>
+        </div>
+    </div>
+</div>
+
+<div class="a4-container">
+    <header>
+        <h1>ממילים למשוואות 📝</h1>
+        <p>דף עבודה אינטראקטיבי באלגברה - כיתות ז'-ח'</p>
+    </header>
+
+    <div class="student-header">
+        <div class="input-group">
+            <label for="studentName">שם התלמיד/ה:</label>
+            <input type="text" id="studentName" placeholder="הכנס שם מלא..." oninput="updateHashAndStats()">
+        </div>
+        <div>
+            מזהה ייחודי להגשה: <span id="hashDisplay" class="hash-display">00000000</span>
+        </div>
+    </div>
+    
+    <div id="statsDisplay" class="summary-stats">
+        התחלת לעבוד! מלא את השדות כדי לראות את ההתקדמות שלך. (0/20 שדות מולאו)
+    </div>
+
+    <!-- המחוון הסמוי עבור ה-AI -->
+    <div id="teacher-rubric" style="display:none;">
+        הנחיות למורה הדיגיטלי (Gemini):
+        אתה מורה לאלגברה בחטיבת ביניים. עליך להעריך את תשובת התלמיד לשאלה מילולית המחולקת ל-4 סעיפים. תן משוב בונה, חיובי ומעודד.
+        מחוון לבדיקה:
+        1. סעיפים א' ו-ב' (30 נקודות): בדוק האם התלמיד הגדיר נכון את הביטויים האלגבריים. האם עשה שימוש נכון במשתנה (לרוב x) והבין יחסים (כמו "גדול ב-", "פי 3", "חצי מ-").
+        2. סעיף ג' (30 נקודות): בדוק את בניית הביטוי המורכב (סכום, היקף וכו') ואת הפישוט שלו (כינוס איברים דומים). אם יש שגיאה בכינוס, הסבר אותה בעדינות.
+        3. סעיף ד' (40 נקודות): בדוק האם נבנתה משוואה נכונה (השוואת הביטוי מסעיף ג' לנתון המספרי). בדוק את תהליך הפתרון ואת התוצאה הסופית.
+        סגנון המשוב: פנה לתלמיד בגוף שני. התחל במילה טובה ("יופי של ניסיון!"). פרט מה נכון ומה מצריך תיקון עבור כל סעיף. סיים במשפט מעודד ("המשך כך!"). אל תתן את התשובה המלאה מיד, אלא רמזים מכוונים אם התלמיד טעה.
+    </div>
+
+    <!-- Container for dynamic questions -->
+    <div id="questions-container">
+        <!-- השאלות יוזרקו לכאן על ידי JavaScript -->
+    </div>
+
+    <!-- אזור מורה -->
+    <div class="teacher-section">
+        <button onclick="checkPassword()" style="background:#7f8c8d; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">
+            🔒 גישת מורה (פתרונות)
+        </button>
+        <div id="teacherAnswers" class="teacher-answers">
+            <h3>פתרונות למורה (לגרסאות שנבחרו בהגרלה זו):</h3>
+            <div id="dynamic-answers">
+                <!-- פתרונות יוזרקו לכאן -->
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- Question Bank ---
+    const questionBank = {
+        q1: [ 
+            {
+                mascot: '💡', mascotMsg: 'קראו היטב את הנתונים, מי מתבסס על מי?',
+                title: 'שאלה 1: חלוקת תקציב (סטארט-אפ)',
+                story: `חברת הסטארט-אפ הצעירה "טק-פיוצ'ר" מחלקת את התקציב החודשי שלה בין שלושה תחומים: שיווק, פיתוח ותחזוקת שרתים.
+                        התקציב מחולק כך: תקציב השיווק גדול פי 3 מתקציב השרתים. 
+                        תקציב הפיתוח גדול ב-5,000 שקלים מתקציב השיווק.`,
+                a_label: 'א. נסמן את תקציב השרתים ב-x. כתוב ביטוי אלגברי המייצג את תקציב השיווק:',
+                b_label: 'ב. כתוב ביטוי אלגברי המייצג את תקציב הפיתוח (היעזר בביטוי מסעיף א\'):',
+                c_label: 'ג. כתוב ביטוי אלגברי המייצג את התקציב הכולל של החברה ופשט אותו ככל האפשר (כנס איברים דומים):',
+                d_label: 'ד. ידוע כי התקציב הכולל של החברה הוא 40,000 שקלים. בנה משוואה מתאימה ומצא: מהו תקציב השרתים?',
+                ans_a: ['3x'], ans_b: ['3x+5000', '5000+3x'], ans_c: ['7x+5000', '5000+7x'], ans_d: ['5000', 'x=5000'],
+                teacher_ans: 'א. 3x | ב. 3x+5000 | ג. 7x+5000 | ד. 7x+5000=40000 -> x=5000'
+            },
+            {
+                mascot: '💰', mascotMsg: 'הוצאות שבועיות מצטברות',
+                title: 'שאלה 1: חסכונות לקראת הקיץ (כלכלה אישית)',
+                story: `רוני מתכנן חופשת קיץ ופתח תוכנית חיסכון. הוא מחלק את ההכנסות שלו משלוש עבודות מזדמנות: שמרטפות, שטיפת מכוניות, ועזרה לשכנים.
+                        ההכנסה משטיפת מכוניות גדולה פי 2 מההכנסה משמרטפות. 
+                        ההכנסה מעזרה לשכנים קטנה ב-100 שקלים מההכנסה משטיפת מכוניות.`,
+                a_label: 'א. נסמן את ההכנסה משמרטפות ב-x. כתוב ביטוי אלגברי המייצג את ההכנסה משטיפת מכוניות:',
+                b_label: 'ב. כתוב ביטוי אלגברי המייצג את ההכנסה מעזרה לשכנים (היעזר בביטוי מסעיף א\'):',
+                c_label: 'ג. כתוב ביטוי אלגברי המייצג את סך כל ההכנסות של רוני ופשט אותו:',
+                d_label: 'ד. בשבוע שעבר סך ההכנסות של רוני עמד על 900 שקלים. בנה משוואה ומצא: כמה הרוויח רוני משמרטפות?',
+                ans_a: ['2x'], ans_b: ['2x-100', '-100+2x'], ans_c: ['5x-100', '-100+5x'], ans_d: ['200', 'x=200'],
+                teacher_ans: 'א. 2x | ב. 2x-100 | ג. 5x-100 | ד. 5x-100=900 -> x=200'
+            }
+        ],
+        q2: [
+            {
+                mascot: '📏', mascotMsg: 'היקף מלבן הוא סכום כל הצלעות: 2 כפול (אורך + רוחב)',
+                title: 'שאלה 2: הגינה הקהילתית (גיאומטריה)',
+                story: `תושבי השכונה החליטו להקים גינה קהילתית בצורת מלבן.
+                        כדי לתכנן את השבילים, הם קבעו כלל: אורך הגינה יהיה ארוך ב-4 מטרים מפעמיים הרוחב שלה.
+                        בנוסף, בתוך הגינה תוקם ערוגת פרחים מיוחדת שאורכה הוא בדיוק חצי מרוחב הגינה כולה.`,
+                a_label: 'א. נסמן את רוחב הגינה ב-x. כתוב ביטוי אלגברי המייצג את אורך הגינה המלבנית:',
+                b_label: 'ב. כתוב ביטוי אלגברי המייצג את אורכה של ערוגת הפרחים המיוחדת:',
+                c_label: 'ג. התעלם כרגע מערוגת הפרחים. כתוב ביטוי אלגברי המייצג את היקף הגינה המלבנית כולה (ופשט אותו):',
+                d_label: 'ד. התושבים רכשו 68 מטרים של גדר שמקיפה בדיוק את כל הגינה. בנה משוואה ומצא מהו רוחב הגינה (x)?',
+                ans_a: ['2x+4', '4+2x'], ans_b: ['0.5x', 'x/2', '1/2x', 'x:2'], ans_c: ['6x+8', '8+6x'], ans_d: ['10', 'x=10'],
+                teacher_ans: 'א. 2x+4 | ב. 0.5x | ג. 6x+8 | ד. 6x+8=68 -> x=10'
+            },
+            {
+                mascot: '📐', mascotMsg: 'שימו לב: משולש שווה שוקיים - שתי השוקיים שוות!',
+                title: 'שאלה 2: עיצוב מפרש לסירה (גיאומטריה)',
+                story: `חוג השיט מתכנן מפרש חדש לסירה שלהם. המפרש הוא בצורת משולש שווה שוקיים.
+                        בסיס המשולש קצר ב-3 מטרים מהשוק של המשולש (זכרו שיש שתי שוקיים שוות).
+                        על המפרש מודפס לוגו ששטחו הוא בדיוק עשירית (1/10) מאורך הבסיס.`,
+                a_label: 'א. נסמן את אורך השוק של המפרש ב-x. כתוב ביטוי אלגברי המייצג את אורך הבסיס:',
+                b_label: 'ב. כתוב ביטוי המייצג את שטח הלוגו המודפס (כשבר או עשרוני):',
+                c_label: 'ג. כתוב ביטוי אלגברי להיקף המפרש (המשולש כולו) ופשט אותו:',
+                d_label: 'ד. כדי לתפור שוליים למפרש, קנו 24 מטרים של סרט צבעוני שמקיף בדיוק את המפרש. מהו אורך השוק (x)?',
+                ans_a: ['x-3', '-3+x'], ans_b: ['0.1(x-3)', '(x-3)/10', '0.1x-0.3'], ans_c: ['3x-3', '-3+3x'], ans_d: ['9', 'x=9'],
+                teacher_ans: 'א. x-3 | ב. 0.1(x-3) | ג. x+x+(x-3) = 3x-3 | ד. 3x-3=24 -> x=9'
+            }
+        ],
+        q3: [
+            {
+                mascot: '🏀', mascotMsg: 'אל תשכח סוגריים כשאתה מכפיל ביטוי שלם!',
+                title: 'שאלה 3: טורניר הכדורסל (ספורט)',
+                story: `קבוצת הכדורסל של בית הספר שיחקה בטורניר מחוזי מרתק. 
+                        ברבע השני של המשחק, הקבוצה קלעה 10 נקודות פחות ממה שקלעה ברבע הראשון (בגלל הגנה חזקה של היריב).
+                        ברבע השלישי, הם התאוששו וקלעו בדיוק פי 2 מכמות הנקודות שקלעו ברבע השני.`,
+                a_label: 'א. נסמן את מספר הנקודות שקלעו ברבע הראשון ב-x. כתוב ביטוי לכמות הנקודות ברבע השני:',
+                b_label: 'ב. כתוב ביטוי אלגברי לכמות הנקודות שקלעה הקבוצה ברבע השלישי (היעזר בסוגריים):',
+                c_label: 'ג. כתוב ביטוי אלגברי לסך כל הנקודות שקלעה הקבוצה בשלושת הרבעים יחד, ופשט אותו:',
+                d_label: 'ד. ידוע כי סך הנקודות בשלושת הרבעים יחד היה 66. בנה משוואה וחשב: כמה נקודות קלעו ברבע הראשון?',
+                ans_a: ['x-10', '-10+x'], ans_b: ['2(x-10)', '2x-20', '(x-10)*2', '-20+2x'], ans_c: ['4x-30', '-30+4x'], ans_d: ['24', 'x=24'],
+                teacher_ans: 'א. x-10 | ב. 2(x-10) או 2x-20 | ג. 4x-30 | ד. 4x-30=66 -> x=24'
+            },
+            {
+                mascot: '🏃', mascotMsg: 'חצי מרחק זה חילוק ב-2 או כפל ב-0.5',
+                title: 'שאלה 3: תחרות הטריאתלון (ספורט)',
+                story: `בתחרות טריאתלון מקומית, הספורטאים עוברים שלושה מקטעים: שחייה, רכיבה וריצה.
+                        מרחק הרכיבה ארוך ב-15 ק"מ ממרחק הריצה.
+                        מרחק השחייה הוא בדיוק חצי ממרחק הריצה.`,
+                a_label: 'א. נסמן את מרחק הריצה ב-x. כתוב ביטוי אלגברי המייצג את מרחק הרכיבה:',
+                b_label: 'ב. כתוב ביטוי אלגברי המייצג את מרחק השחייה:',
+                c_label: 'ג. כתוב ביטוי אלגברי המייצג את המרחק הכולל של הטריאתלון ופשט אותו:',
+                d_label: 'ד. המרחק הכולל של המסלול הוא 40 ק"מ. בנה משוואה ומצא מהו מרחק הריצה בטריאתלון?',
+                ans_a: ['x+15', '15+x'], ans_b: ['0.5x', 'x/2', '1/2x'], ans_c: ['2.5x+15', '15+2.5x'], ans_d: ['10', 'x=10'],
+                teacher_ans: 'א. x+15 | ב. 0.5x | ג. x + x+15 + 0.5x = 2.5x+15 | ד. 2.5x+15=40 -> x=10'
+            }
+        ],
+        q4: [
+            {
+                mascot: '🥐', mascotMsg: 'שליש אפשר לכתוב כשבר או כחילוק ב-3',
+                title: 'שאלה 4: ההזמנה הגדולה (הפקה וייצור במאפייה)',
+                story: `מאפיית "הטאבון החם" קיבלה הזמנה ענקית לכנס. הקונדיטורים אפו קרואסונים, בורקסים ומאפינס.
+                        כמות הבורקסים שנאפתה הייתה גדולה ב-50 מכמות הקרואסונים.
+                        כמות המאפינס שנאפתה הייתה בדיוק שליש (1/3) מכמות הקרואסונים.`,
+                a_label: 'א. נסמן את כמות הקרואסונים ב-x. כתוב ביטוי המייצג את כמות הבורקסים:',
+                b_label: 'ב. כתוב ביטוי המייצג את כמות המאפינס (ניתן לכתוב כשבר):',
+                c_label: 'ג. כתוב ביטוי אלגברי המייצג את סך כל המאפים שנאפו (קרואסונים, בורקסים ומאפינס) ופשט אותו (ניתן להשתמש בשברים או בעשרוני):',
+                d_label: 'ד. מנהל האירוע אישר שהוזמנו בסך הכל 400 מאפים. בנה משוואה ומצא: כמה קרואסונים נאפו?',
+                ans_a: ['x+50', '50+x'], ans_b: ['x/3', '1/3x', 'x:3'], ans_c: ['7x/3+50', '2.33x+50', '2.333x+50', '50+7x/3'], ans_d: ['150', 'x=150'],
+                teacher_ans: 'א. x+50 | ב. x/3 | ג. 2.33x+50 (או 7x/3 + 50) | ד. 7x/3 + 50 = 400 -> x=150'
+            },
+            {
+                mascot: '👕', mascotMsg: 'פי 4 - כפל פשוט',
+                title: 'שאלה 4: הדפסת חולצות למחנה (ייצור)',
+                story: `מפעל טקסטיל מדפיס חולצות למחנה קיץ בשלושה צבעים: לבן, אדום וכחול.
+                        כמות החולצות האדומות שמודפסות קטנה ב-20 מכמות החולצות הלבנות.
+                        כמות החולצות הכחולות שמודפסות גדולה פי 4 מכמות החולצות האדומות.`,
+                a_label: 'א. נסמן את כמות החולצות הלבנות ב-x. כתוב ביטוי המייצג את כמות החולצות האדומות:',
+                b_label: 'ב. כתוב ביטוי המייצג את כמות החולצות הכחולות (אל תשכח סוגריים):',
+                c_label: 'ג. כתוב ביטוי אלגברי המייצג את סך כל החולצות המודפסות ופשט אותו:',
+                d_label: 'ד. המפעל הדפיס בסך הכל 200 חולצות. בנה משוואה ומצא: כמה חולצות לבנות הודפסו?',
+                ans_a: ['x-20', '-20+x'], ans_b: ['4(x-20)', '4x-80', '-80+4x'], ans_c: ['6x-100', '-100+6x'], ans_d: ['50', 'x=50'], 
+                teacher_ans: 'א. x-20 | ב. 4(x-20) | ג. x + (x-20) + 4(x-20) = 6x-100 | ד. 6x-100=200 -> x=50'
+            }
+        ],
+        q5: [
+            {
+                mascot: '🚌', mascotMsg: 'שימו לב לכמויות של כל כלי רכב כשאתם מחשבים את הסך הכל!',
+                title: 'שאלה 5: הטיול השנתי (חלוקת משאבים)',
+                story: `לצורך הטיול השנתי של השכבה, הנהלת בית הספר שכרה 3 אוטובוסים רגילים, 2 מיניבוסים ורכב הסעות קטן (ואן) אחד.
+                        במיניבוס נכנסים 20 תלמידים פחות מאשר באוטובוס רגיל.
+                        ברכב ההסעות הקטן (ואן) נכנסים בדיוק רבע (25%) ממספר התלמידים שנכנסים במיניבוס.`,
+                a_label: 'א. נסמן ב-x את מספר התלמידים באוטובוס רגיל. כתוב ביטוי למספר התלמידים במיניבוס:',
+                b_label: 'ב. כתוב ביטוי למספר התלמידים בואן הקטן (זכור להשתמש בביטוי של המיניבוס):',
+                c_label: 'ג. כתוב ביטוי אלגברי המייצג את המספר הכולל של התלמידים שיצאו לטיול (זכור: יש 3 אוטובוסים, 2 מיניבוסים וואן 1) ופשט אותו:',
+                d_label: 'ד. לשכבה יצאו בסך הכל 270 תלמידים. בנה משוואה ומצא: כמה תלמידים יושבים באוטובוס רגיל אחד (x)?',
+                ans_a: ['x-20', '-20+x'], ans_b: ['(x-20)/4', '0.25(x-20)', '0.25x-5', '(x-20):4'], ans_c: ['5.25x-45', '21x/4-45', '21/4x-45', '-45+5.25x'], ans_d: ['60', 'x=60'],
+                teacher_ans: 'א. x-20 | ב. (x-20)/4 | ג. 3x + 2(x-20) + (x-20)/4 = 5.25x - 45 | ד. 5.25x - 45 = 270 -> x=60'
+            },
+            {
+                mascot: '📦', mascotMsg: 'שימו לב: יש לנו 5 ארגזים גדולים ו-3 קטנים!',
+                title: 'שאלה 5: איסוף מזון לחג (חלוקת משאבים)',
+                story: `מתנדבים אורזים מנות מזון לקראת החג. הם משתמשים ב-5 ארגזים גדולים, 3 ארגזים קטנים, ושקית אחת.
+                        בארגז קטן נכנסות 15 מנות פחות מאשר בארגז גדול.
+                        בשקית נכנס בדיוק חמישית (1/5) ממספר המנות שנכנסות בארגז קטן.`,
+                a_label: 'א. נסמן ב-x את מספר המנות בארגז גדול. כתוב ביטוי למספר המנות בארגז קטן:',
+                b_label: 'ב. כתוב ביטוי למספר המנות בשקית האחת:',
+                c_label: 'ג. כתוב ביטוי אלגברי המייצג את המספר הכולל של המנות שנארזו (זכור את כמות הארגזים מכל סוג) ופשט אותו:',
+                d_label: 'ד. בסך הכל נארזו 362 מנות. בנה משוואה ומצא כמה מנות נכנסות בארגז גדול?',
+                ans_a: ['x-15', '-15+x'], ans_b: ['(x-15)/5', '0.2(x-15)', '0.2x-3', '1/5(x-15)'], ans_c: ['8.2x-48', '-48+8.2x'], ans_d: ['50', 'x=50'], 
+                teacher_ans: 'א. x-15 | ב. 0.2(x-15) | ג. 5x + 3(x-15) + 0.2(x-15) = 8.2x - 48 | ד. 8.2x - 48 = 362 -> x=50'
+            }
+        ]
+    };
+
+    let currentValidAnswers = {};
+
+    function buildQuestionHTML(qId, qData) {
+        return `
+        <div class="question-card" id="${qId}">
+            <div class="mascot" data-msg="${qData.mascotMsg}">${qData.mascot}</div>
+            <h3 class="question-title">${qData.title}</h3>
+            <div class="story-text">${qData.story}</div>
+            
+            <div class="sub-questions">
+                <div class="sub-question">
+                    <label>${qData.a_label}</label>
+                    <textarea id="${qId}a" placeholder="דרך חישוב..." oninput="updateHashAndStats()"></textarea>
+                    <div class="quick-check">
+                        <span>תשובה סופית:</span>
+                        <input type="text" id="ans-${qId}a" class="short-ans" placeholder="למשל: 2x">
+                        <button class="btn-check" onclick="checkShortAns('${qId}a')">בדיקה</button>
+                    </div>
+                </div>
+                <div class="sub-question">
+                    <label>${qData.b_label}</label>
+                    <textarea id="${qId}b" placeholder="דרך חישוב..." oninput="updateHashAndStats()"></textarea>
+                    <div class="quick-check">
+                        <span>תשובה סופית:</span>
+                        <input type="text" id="ans-${qId}b" class="short-ans">
+                        <button class="btn-check" onclick="checkShortAns('${qId}b')">בדיקה</button>
+                    </div>
+                </div>
+                <div class="sub-question">
+                    <label>${qData.c_label}</label>
+                    <textarea id="${qId}c" placeholder="דרך חישוב..." oninput="updateHashAndStats()"></textarea>
+                    <div class="quick-check">
+                        <span>תשובה סופית:</span>
+                        <input type="text" id="ans-${qId}c" class="short-ans">
+                        <button class="btn-check" onclick="checkShortAns('${qId}c')">בדיקה</button>
+                    </div>
+                </div>
+                <div class="sub-question">
+                    <label>${qData.d_label}</label>
+                    <textarea id="${qId}d" placeholder="הקלד כאן את המשוואה ודרך הפתרון..." oninput="updateHashAndStats()"></textarea>
+                    <div class="quick-check">
+                        <span>תשובה סופית (x):</span>
+                        <input type="text" id="ans-${qId}d" class="short-ans">
+                        <button class="btn-check" onclick="checkShortAns('${qId}d')">בדיקה</button>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-ai" onclick="sendToAI('${qId}')">שלח לבדיקת AI 🤖</button>
+            <div class="ai-alert" id="alert-${qId}"></div>
+        </div>
+        `;
+    }
+
+    // פונקציית האתחול - מופעלת מיידית ללא תלות ב-window.onload שנוטה להיחסם
+    function initWorksheet() {
+        const container = document.getElementById('questions-container');
+        const teacherContainer = document.getElementById('dynamic-answers');
+        
+        if (!container || !teacherContainer) return; // הגנה ממקרי קצה
+
+        let htmlString = "";
+        let teacherString = "";
+
+        const keys = ['q1', 'q2', 'q3', 'q4', 'q5'];
+        
+        keys.forEach((key, index) => {
+            const randomIdx = Math.floor(Math.random() * questionBank[key].length);
+            const selectedQ = questionBank[key][randomIdx];
+            
+            // הגדרת תשובות נכונות גלובליות
+            currentValidAnswers[`${key}a`] = selectedQ.ans_a;
+            currentValidAnswers[`${key}b`] = selectedQ.ans_b;
+            currentValidAnswers[`${key}c`] = selectedQ.ans_c;
+            currentValidAnswers[`${key}d`] = selectedQ.ans_d;
+
+            htmlString += buildQuestionHTML(key, selectedQ);
+            teacherString += `<p><strong>שאלה ${index+1}:</strong> ${selectedQ.teacher_ans}</p>`;
+        });
+
+        // עדכון ה-DOM בפעימה אחת
+        container.innerHTML = htmlString;
+        teacherContainer.innerHTML = teacherString;
+        
+        // אתחול ספירת תיבות
+        updateHashAndStats();
+    }
+
+    // הפעלה מובטחת
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initWorksheet);
+    } else {
+        initWorksheet();
+    }
+
+    // פונקציה לבדיקה מהירה של התיבה הקטנה
+    function checkShortAns(id) {
+        const inputElem = document.getElementById(`ans-${id}`);
+        if (!inputElem) return;
+
+        // מנקה רווחים, הופך לאותיות קטנות ומתקן כפל מיותר (למשל 3*x הופך ל-3x)
+        let userAns = inputElem.value.replace(/\s+/g, '').toLowerCase();
+        userAns = userAns.replace(/\*x/g, 'x');
+        
+        // אם המשתמש לחץ "בדיקה" בלי לכתוב כלום - הבהוב צהוב
+        if (userAns === "") {
+            inputElem.classList.add('empty-warn');
+            setTimeout(() => {
+                inputElem.classList.remove('empty-warn');
+            }, 800);
+            return;
+        }
+
+        // ניקוי מצב קודם
+        inputElem.classList.remove('correct', 'incorrect');
+
+        // השהייה קלה מאוד כדי לאפשר לאנימציית CSS להתאפס במידה ולוחצים פעמיים ברצף
+        setTimeout(() => {
+            const validOptions = currentValidAnswers[id] || [];
+            if (validOptions.includes(userAns)) {
+                inputElem.classList.add('correct');
+            } else {
+                inputElem.classList.add('incorrect');
+                
+                // איפוס אחרי 5 שניות לתשובה שגויה
+                setTimeout(() => {
+                    inputElem.classList.remove('incorrect');
+                    inputElem.value = ""; // מנקה את התיבה לניסיון חדש
+                }, 5000);
+            }
+        }, 20);
+    }
+
+    // פונקציה לייצור Hash ייחודי (בדיוק כמו מקודם)
+    function generateWorksheetHash() {
+        const name = document.getElementById('studentName') ? document.getElementById('studentName').value : '';
+        const textareas = document.querySelectorAll('textarea');
+        let combinedString = name;
+        let filledCount = 0;
+        
+        textareas.forEach(ta => {
+            combinedString += ta.value;
+            if(ta.value.trim() !== "") filledCount++;
+        });
+
+        const totalAreas = textareas.length;
+        if(document.getElementById('statsDisplay')) {
+            document.getElementById('statsDisplay').innerText = `התלמיד/ה מילא/ה ${filledCount} מתוך ${totalAreas} תיבות חישוב.`;
+        }
+
+        if (combinedString.trim() === "") {
+            if(document.getElementById('hashDisplay')) document.getElementById('hashDisplay').innerText = "00000000";
+            return;
+        }
+
+        let hash = 5381;
+        for (let i = 0; i < combinedString.length; i++) {
+            hash = ((hash << 5) + hash) + combinedString.charCodeAt(i);
+        }
+        
+        let hashStr = Math.abs(hash).toString(36).toUpperCase();
+        while (hashStr.length < 8) hashStr = "0" + hashStr;
+        
+        if(document.getElementById('hashDisplay')) document.getElementById('hashDisplay').innerText = hashStr.substring(0, 8);
+    }
+
+    let timeoutId;
+    function updateHashAndStats() {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(generateWorksheetHash, 500);
+    }
+
+    // פונקציית שליחה ל-AI
+    function sendToAI(qId) {
+        const rubricElem = document.getElementById('teacher-rubric');
+        const titleElem = document.querySelector(`#${qId} .question-title`);
+        const storyElem = document.querySelector(`#${qId} .story-text`);
+        
+        if (!rubricElem || !titleElem || !storyElem) return;
+
+        const rubric = rubricElem.innerText;
+        const qTitle = titleElem.innerText;
+        const qStory = storyElem.innerText;
+        
+        const ansA = document.getElementById(`${qId}a`).value;
+        const ansB = document.getElementById(`${qId}b`).value;
+        const ansC = document.getElementById(`${qId}c`).value;
+        const ansD = document.getElementById(`${qId}d`).value;
+
+        if(!ansA && !ansB && !ansC && !ansD) {
+            alert("אנא מלא לפחות חלק מתשובות החישוב המלאות (התיבות הגדולות) לפני השליחה לבדיקה.");
+            return;
+        }
+
+        const prompt = `
+${rubric}
+
+*** פרטי השאלה שהתלמיד פותר ***
+נושא: ${qTitle}
+סיפור הבעיה: ${qStory}
+
+*** תשובות התלמיד לבדיקה (דרך פתרון) ***
+סעיף א': ${ansA || "לא הוגשה תשובה"}
+סעיף ב': ${ansB || "לא הוגשה תשובה"}
+סעיף ג': ${ansC || "לא הוגשה תשובה"}
+סעיף ד': ${ansD || "לא הוגשה תשובה"}
+
+אנא בדוק את התשובות על פי המחוון וכתוב לי את המשוב (אני התלמיד).
+`;
+
+        navigator.clipboard.writeText(prompt).then(() => {
+            const alertBox = document.getElementById(`alert-${qId}`);
+            alertBox.style.display = "block";
+            alertBox.innerHTML = `התשובה הועתקה בהצלחה ללוח! 📋<br> בעוד 5 שניות ייפתח חלון של Gemini.<br> יש ללחוץ שם על <kbd>Ctrl</kbd> + <kbd>V</kbd> (הדבק) ולאחר מכן <kbd>Enter</kbd>.`;
+            
+            setTimeout(() => {
+                window.open('https://gemini.google.com/app', '_blank');
+                alertBox.style.display = "none";
+            }, 5000);
+        }).catch(err => {
+            // החלפנו alert בהודעה במסך
+            const alertBox = document.getElementById(`alert-${qId}`);
+            alertBox.style.display = "block";
+            alertBox.style.backgroundColor = "#ff7675";
+            alertBox.innerHTML = "אופס, הייתה בעיה בהעתקה ללוח. נסה להעתיק ידנית.";
+            console.error(err);
+        });
+    }
+
+    // פונקציות לטיפול בחלון סיסמת מורה
+    function checkPassword() {
+        document.getElementById('teacherModal').style.display = "flex";
+        document.getElementById('passwordError').style.display = "none";
+        document.getElementById('teacherPasswordInput').value = "";
+        document.getElementById('teacherPasswordInput').focus();
+    }
+
+    function closeModal() {
+        document.getElementById('teacherModal').style.display = "none";
+    }
+
+    function verifyPassword() {
+        const pass = document.getElementById('teacherPasswordInput').value;
+        if (pass === "hofcarmelteacher") {
+            document.getElementById('teacherAnswers').style.display = "block";
+            closeModal();
+            // גלילה חלקה למטה לאזור התשובות
+            setTimeout(() => {
+                document.getElementById('teacherAnswers').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        } else {
+            document.getElementById('passwordError').style.display = "block";
+            document.getElementById('teacherPasswordInput').value = "";
+            document.getElementById('teacherPasswordInput').focus();
+        }
+    }
+</script>
+
+</body>
+</html>
